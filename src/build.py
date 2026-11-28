@@ -1,0 +1,7 @@
+p=open('paths.txt').read().split('\n')
+s=open('src.html').read()
+for i in range(5): s=s.replace(f'__P{i+1}__',p[i])
+s=s.replace('''    <button class="btn" id="randomize" type="button" title="Shuffle the highlight colour layout">Shuffle colours</button>\n''','')
+s=s.replace('''$("randomize").addEventListener("click",()=>{const ks=Object.keys(THEMES);state.theme=ks[(ks.indexOf(state.theme)+1)%ks.length];sync();});\n''','')
+open('index.html','w').write(s)
+open('test.html','w').write('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"></head><body>'+s+'</body></html>')
